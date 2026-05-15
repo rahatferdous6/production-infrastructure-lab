@@ -1,0 +1,14 @@
+---
+- name: Deploy nginx container
+  hosts: local
+  become: yes
+
+  tasks:
+
+    - name: Ensure nginx container is running
+      community.docker.docker_container:
+        name: ansible-nginx
+        image: nginx
+        state: started
+        ports:
+          - "8080:80"

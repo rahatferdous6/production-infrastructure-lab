@@ -1,0 +1,15 @@
+---
+- name: Restart monitoring stack
+  hosts: local
+  become: yes
+
+  tasks:
+
+    - name: Restart Prometheus
+      shell: docker restart prometheus
+
+    - name: Restart Grafana
+      shell: docker restart grafana
+
+    - name: Restart Node Exporter
+      shell: docker restart node-exporter

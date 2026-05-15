@@ -1,0 +1,11 @@
+---
+- name: Deploy monitoring stack
+  hosts: local
+  become: yes
+
+  tasks:
+
+    - name: Start monitoring stack
+      shell: docker compose up -d
+      args:
+        chdir: /home/rahat/production-lab
